@@ -22,9 +22,11 @@ function profileHref(value: string) {
   if (!URL.canParse(value)) return value;
   const url = new URL(value);
   const app = androidPackages.get(url.hostname.replace(/^www\./, ''));
-  if (!app || url.protocol !== 'https:' || url.port || url.username || url.password || url.hash) return value;
+  if (url.protocol !== 'https:' || url.port || url.username || url.password || url.hash) return value;
+  // For other destinations, Android resolves the link using its registered handlers.
+  const packageField = app ? ';package=' + app : '';
   return 'intent://' + url.host + url.pathname + url.search +
-    '#Intent;scheme=https;package=' + app +
+    '#Intent;scheme=https;action=android.intent.action.VIEW' + packageField +
     ';S.browser_fallback_url=' + encodeURIComponent(url.href) + ';end';
 }
 
