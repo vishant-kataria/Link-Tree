@@ -1,3 +1,9 @@
 import type { NextConfig } from 'next';
-const nextConfig: NextConfig = {};
+import { basePath } from './lib/site-path';
+const nextConfig: NextConfig = {
+  basePath,
+  async redirects() {
+    return [{ source: '/', destination: basePath, basePath: false, permanent: false }];
+  },
+};
 export default nextConfig;

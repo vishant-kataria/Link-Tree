@@ -1,6 +1,6 @@
 # Vishant's Link Tree
 
-My personal link-in-bio page. The public page displays my profile and links, and the password-protected editor at `/admin` lets me update them in Neon Postgres.
+My personal link-in-bio page. The public page displays my profile and links, and the password-protected editor at `/link-tree/admin` lets me update them in Neon Postgres.
 
 ## Local setup
 
@@ -25,7 +25,7 @@ npm.cmd run build:vercel
 npm.cmd run start:vercel -- -p 3000
 ```
 
-Open http://localhost:3000. The first save from the admin editor writes the profile to Neon. The default profile lives in `lib/config.ts` and the avatar in `public/vishant-profile.jpeg`.
+Open http://localhost:3000/link-tree. The first save from the admin editor writes the profile to Neon. The default profile lives in `lib/config.ts` and the avatar in `public/vishant-profile.jpeg`.
 
 ## Deploy to Vercel
 

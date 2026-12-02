@@ -3,7 +3,7 @@ import {storage} from '@/lib/storage';
 const passwordHash = process.env.ADMIN_PASSWORD_HASH;
 export async function GET(req:Request){return Response.json({authenticated:await authorized(req)},{headers:{'Cache-Control':'no-store'}})}
 export async function POST(req:Request){
- if(!sameOrigin(req))return Response.json({error:'Sign in using the same address as the server. For the local preview, open http://localhost:3000/admin.'},{status:403});
+ if(!sameOrigin(req))return Response.json({error:'Sign in using the same address as the server. For the local preview, open http://localhost:3000/link-tree/admin.'},{status:403});
  if(missingDatabase()||!passwordHash)return Response.json({error:'Admin login needs DATABASE_URL and ADMIN_PASSWORD_HASH in the server environment.'},{status:503});
  try {
    return await login(req);
@@ -22,7 +22,7 @@ async function login(req:Request){
  await Promise.all([storage.clearAttempt(ip),storage.clearExpired(now)]);
  const token=crypto.randomUUID()+crypto.randomUUID();
  await storage.saveSession(await hash('session-v2:'+token),now+86400000);
- return Response.json({ok:true},{headers:{'Set-Cookie':'connect_session_v2='+token+'; Path=/; HttpOnly; SameSite=Strict; Max-Age=86400'+(new URL(req.url).protocol==='https:'?'; Secure':'')}});
+ return Response.json({ok:true},{headers:{'Set-Cookie':'connect_session_v2='+token+'; Path=/link-tree; HttpOnly; SameSite=Strict; Max-Age=86400'+(new URL(req.url).protocol==='https:'?'; Secure':'')}});
 }
-export async function DELETE(req:Request){if(!sameOrigin(req))return new Response(null,{status:403});const token=req.headers.get('cookie')?.match(/(?:^|; )connect_session_v2=([^;]+)/)?.[1];if(token)await storage.deleteSession(await hash('session-v2:'+token));return Response.json({ok:true},{headers:{'Set-Cookie':'connect_session_v2=; Path=/; HttpOnly; SameSite=Strict; Max-Age=0'}});}
+export async function DELETE(req:Request){if(!sameOrigin(req))return new Response(null,{status:403});const token=req.headers.get('cookie')?.match(/(?:^|; )connect_session_v2=([^;]+)/)?.[1];if(token)await storage.deleteSession(await hash('session-v2:'+token));return Response.json({ok:true},{headers:{'Set-Cookie':'connect_session_v2=; Path=/link-tree; HttpOnly; SameSite=Strict; Max-Age=0'}});}
 

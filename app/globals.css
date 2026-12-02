@@ -21,5 +21,5 @@
 .profile-intro h1{overflow-wrap:anywhere}.profile-intro h1+.bio{margin-top:18px}
 @media(max-width:540px){.public-page .profile h1{font-size:30px}.wordmark{font-size:20px;letter-spacing:-.7px}}
 
-.avatar:has(img[src="/vishant-profile.jpeg"]) { padding: 0; border-color: white; }
-.avatar img[src="/vishant-profile.jpeg"] { display: block; object-position: center; }
+.avatar:has(img[src$="/vishant-profile.jpeg"]) { padding: 0; border-color: white; }
+.avatar img[src$="/vishant-profile.jpeg"] { display: block; object-position: center; }

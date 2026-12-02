@@ -1,7 +1,8 @@
 'use client';
+import {basePath} from '@/lib/site-path';
 import React,{useEffect,useRef} from 'react';
 const names=['button','input','toggle','slider','checkbox','toast','tooltip'];
-export function SakugaLoader(){useEffect(()=>{names.forEach(name=>{if(!document.querySelector('script[data-sakuga="'+name+'"]')){const s=document.createElement('script');s.src='/sakuga-vfx/'+name+'.js';s.dataset.sakuga=name;document.body.appendChild(s)}})},[]);return null;}
+export function SakugaLoader(){useEffect(()=>{names.forEach(name=>{if(!document.querySelector('script[data-sakuga="'+name+'"]')){const s=document.createElement('script');s.src=basePath+'/sakuga-vfx/'+name+'.js';s.dataset.sakuga=name;document.body.appendChild(s)}})},[]);return null;}
 type SkElement = HTMLElement & { value: string | number; checked: boolean };
 export function Sk({kind,children,onAction,value,checked,...props}: {kind:string;children?:React.ReactNode;onAction?:(el:SkElement)=>void;value?:string|number;checked?:boolean;[key:string]:unknown}){
  const ref=useRef<SkElement>(null);
