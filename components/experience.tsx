@@ -11,11 +11,28 @@ import Scene from './scene';
 const icons:Record<string,typeof Globe>={sparkles:Sparkles,instagram:Instagram,github:Github,music:Music,mail:Mail,globe:Globe,youtube:Youtube,heart:Heart,linkedin:BriefcaseBusiness,chat:MessageCircle};
 function Field({label,value,onChange,type='text'}:{label:string;value:string;onChange:(s:string)=>void;type?:string}){return <label className="field"><span>{label}</span><Sk kind="input" label={label} type={type} value={value} onAction={el=>onChange(String(el.value))}/></label>}
 function Avatar({url}:{url:string}){return <div className="avatar">{url?<Image unoptimized width={96} height={96} src={url === '/vishant-profile.jpeg' ? basePath + url : url} alt="Profile" onError={e=>{e.currentTarget.style.display='none'}}/>:<svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="av" x2="1" y2="1"><stop stopColor="#bdafe3"/><stop offset="1" stopColor="#756596"/></linearGradient></defs><circle cx="50" cy="50" r="50" fill="url(#av)"/><path d="M15 100q3-30 35-30t35 30" fill="#384057"/><path d="M42 65h16v16H42z" fill="#dfb6ad"/><ellipse cx="50" cy="48" rx="23" ry="28" fill="#f1c9b6"/><path d="M26 53q-15-39 18-41 37-6 32 40l-12-20-8 13-6-18-14 24-5-9z" fill="#292c43"/><path d="m35 51 8 1m15 0 7-2" stroke="#383146" strokeWidth="3"/><path d="M46 64q5 3 10-1" fill="none" stroke="#b48287" strokeWidth="2"/><path d="m37 77 13 13 13-13 7 23H28z" fill="#eee0df"/><path d="m15 100 14-24 14 24m42 0L72 76l-14 24" fill="#444460"/></svg>}<span className="online"/></div>}
+const androidPackages = new Map([
+  ['linkedin.com', 'com.linkedin.android'],
+  ['instagram.com', 'com.instagram.android'],
+  ['github.com', 'com.github.android'],
+]);
+
+function profileHref(value: string) {
+  if (typeof navigator === 'undefined' || !/Android/i.test(navigator.userAgent)) return value;
+  if (!URL.canParse(value)) return value;
+  const url = new URL(value);
+  const app = androidPackages.get(url.hostname.replace(/^www\./, ''));
+  if (!app || url.protocol !== 'https:' || url.port || url.username || url.password || url.hash) return value;
+  return 'intent://' + url.host + url.pathname + url.search +
+    '#Intent;scheme=https;package=' + app +
+    ';S.browser_fallback_url=' + encodeURIComponent(url.href) + ';end';
+}
+
 function Profile({config,preview=false}:{config:Config;preview?:boolean}){return <div className={'profile '+(preview?'is-preview':'')}>
 <div className="profile-intro"><div className="eyebrow"><span/> A SMALL CORNER OF THE INTERNET</div><Avatar url={config.avatar}/><h1>{config.name}</h1>{config.handle&&<div className="handle">{config.handle}</div>}<p className="bio">{config.bio}</p><div className="status"><span/>{config.status}</div></div>
 <div className="link-heading"><span>FIND ME HERE</span><span>つながる <span className="tiny-star">✧</span></span></div>
-<div className="links">{config.links.filter(l=>l.visible).map((l,i)=>{const Icon=icons[l.icon]||Globe;return <a key={l.id} href={preview?undefined:l.url} rel="noopener noreferrer" className={'link-card '+(l.featured?'featured':'')} style={{animationDelay:(i*85+200)+'ms'}}><span className="link-icon"><Icon size={22} strokeWidth={1.5}/></span><span className="link-copy">{l.featured&&<span className="featured-label">✧ &nbsp; LET’S CONNECT</span>}<strong>{l.title}</strong><small>{l.subtitle}</small></span><ArrowUpRight className="link-arrow" size={19}/></a>})}</div>
-<div className="socials">{config.links.filter(l=>l.visible&&['linkedin','instagram','github','chat','mail'].includes(l.icon)).slice(0,5).map(l=>{const Icon=icons[l.icon];return <a key={l.id} href={preview?undefined:l.url} rel="noopener noreferrer" aria-label={l.title}><Icon size={19} strokeWidth={1.6}/></a>})}</div>
+<div className="links">{config.links.filter(l=>l.visible).map((l,i)=>{const Icon=icons[l.icon]||Globe;return <a key={l.id} href={preview?undefined:profileHref(l.url)} rel="noopener noreferrer" className={'link-card '+(l.featured?'featured':'')} style={{animationDelay:(i*85+200)+'ms'}}><span className="link-icon"><Icon size={22} strokeWidth={1.5}/></span><span className="link-copy">{l.featured&&<span className="featured-label">✧ &nbsp; LET’S CONNECT</span>}<strong>{l.title}</strong><small>{l.subtitle}</small></span><ArrowUpRight className="link-arrow" size={19}/></a>})}</div>
+<div className="socials">{config.links.filter(l=>l.visible&&['linkedin','instagram','github','chat','mail'].includes(l.icon)).slice(0,5).map(l=>{const Icon=icons[l.icon];return <a key={l.id} href={preview?undefined:profileHref(l.url)} rel="noopener noreferrer" aria-label={l.title}><Icon size={19} strokeWidth={1.6}/></a>})}</div>
 <footer><span className="footer-star">✧</span><p>{config.footer}</p><small>MADE OF LITTLE THINGS & BIG DREAMS</small></footer></div>}
 export default function Experience({admin=false}:{admin?:boolean}){
  const [config,setConfig]=useState<Config>(defaults),[saved,setSaved]=useState(''),[ready,setReady]=useState(false),[error,setError]=useState(''),[authenticated,setAuthenticated]=useState(false),[password,setPassword]=useState(''),[busy,setBusy]=useState(false),[tab,setTab]=useState('links'),[muted,setMuted]=useState(true),[motion,setMotion]=useState(true),[preview,setPreview]=useState(false);
