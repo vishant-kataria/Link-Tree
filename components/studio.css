@@ -30,3 +30,29 @@
  .studio .editor-tabs button {font-size:12px}
  .studio .field sakuga-input::part(input),.studio .field textarea {font-size:16px}
 }
+
+.studio .login-panel {animation:login-enter .35s ease-out}
+.login-field {text-align:left;margin-bottom:20px;font-size:13px;color:#dce7df}
+.password-box {display:flex;align-items:center;margin-top:9px;border:1px solid #ffffff38;border-radius:10px;background:#10211f;transition:border-color .2s,box-shadow .2s}
+.password-box:focus-within {border-color:#bce1cd;box-shadow:0 0 0 4px #bce1cd1a}
+.password-box input {flex:1;min-width:0;border:0;outline:none;background:transparent;color:white;font:inherit;font-size:16px;padding:13px}
+.password-box button {display:grid;place-items:center;width:44px;height:44px;background:none;border:0;color:#c4d9ce;cursor:pointer;border-radius:9px}
+.login-panel button:focus-visible,.login-panel a:focus-visible {outline:2px solid #c6efd9;outline-offset:3px}
+.login-panel .primary-action,.login-panel svg,.login-panel .login-symbol,.login-panel .back-link {transition:transform .2s,background-color .2s,color .2s,box-shadow .2s}
+.login-panel:focus-within .login-symbol {color:#c5f5db;background:#bce1cd1a;transform:translateY(-3px)}
+.studio .login-panel .back-link {font-size:12px;padding:8px}
+.login-panel #login-error {margin-bottom:16px;color:#ffe0dd}
+@media(hover:hover){
+ .login-panel .primary-action:enabled:hover {background:#c9efd7;transform:translateY(-2px);box-shadow:0 6px 16px #0003}
+ .login-panel .primary-action:enabled:hover svg {transform:translate(3px,-3px)}
+ .login-panel .back-link:hover {color:white}
+ .login-panel .back-link:hover svg {transform:translateX(-4px)}
+ .password-box button:hover {background:#ffffff12}
+}
+.login-panel button:enabled:active,.login-panel .back-link:active {transform:scale(.97)}
+.login-spinner {animation:login-spin .85s linear infinite}
+@keyframes login-spin {to {transform:rotate(360deg)}}
+@keyframes login-enter {from {opacity:0;transform:translateY(10px)}}
+@media(prefers-reduced-motion:reduce){
+ .studio .login-panel,.studio .login-panel * {animation:none!important;transition:none!important;transform:none!important}
+}
