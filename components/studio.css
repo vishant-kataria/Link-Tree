@@ -80,3 +80,10 @@
 @media(prefers-reduced-motion:reduce){
  .studio *,.paper-note,.paper-note *,.paper-link svg,.paper-tools button,.paper-title svg {animation:none!important;transition:none!important}
 }
+
+.studio .arrival {display:contents}
+.arrival:not(.landed) > * {visibility:hidden}
+.studio .arrival .login-panel {animation:none}
+.studio .landed .login-panel > :not(.envelope) {animation:settle .55s .17s both}
+.studio .landed .studio-scene,.studio .landed .topbar,.studio .landed .admin-layout {animation:appear .52s ease-out both}
+.studio .admin-flight {position:fixed;inset:0}
