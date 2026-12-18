@@ -3,35 +3,48 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { basePath } from '@/lib/site-path';
 
-const scenes = ['spring', 'rain', 'train', 'coast', 'tokyo', 'snow', 'summer', 'books'];
+import { choose, picture, type Gallery } from '@/lib/gallery';
+
 const storageKey = 'link-tree-last-scene';
 
-export default function Wallpaper({ ready, children }: {
+export default function Wallpaper({ ready, gallery, children }: {
   ready: boolean;
+  gallery: Gallery;
   children: (shuffle: () => void) => ReactNode;
 }) {
   const [scene, setScene] = useState('');
   const [loaded, setLoaded] = useState(false);
   const [selection, setSelection] = useState(0);
-  const pending = useRef<HTMLImageElement | null>(null);
+  const current = useRef('');
 
   useEffect(() => {
-    let previous = '';
-    try { previous = sessionStorage.getItem(storageKey) || ''; } catch { /* Storage disabled */ }
-    const choices = scenes.filter(name => name !== previous);
-    const name = choices[Math.floor(Math.random() * choices.length)];
-    const image = new Image();
-    pending.current = image;
-    image.src = basePath + '/scenes/' + name + '.webp';
-    image.decode().then(() => {
-      if (pending.current !== image) return;
-      setScene(image.src);
-      try { sessionStorage.setItem(storageKey, name); } catch { /* Private browsing */ }
-    }).catch(() => {
-      if (pending.current === image) pending.current = null;
-    });
-    return () => { pending.current = null; };
-  }, [selection]);
+    if (!ready) return;
+    let cancelled = false;
+    const active = gallery.items.filter(item => gallery.fixed ? item.source === gallery.fixed : item.chance > 0);
+    let previous = current.current;
+    if (!selection && active.every(item => item.chance === active[0].chance)) {
+      try { previous = sessionStorage.getItem(storageKey) || ''; } catch { /* Private browsing */ }
+    }
+    const choices = active.filter(item => item.source !== previous);
+    async function load() {
+      while (choices.length && !cancelled) {
+        const item = choose(choices);
+        choices.splice(choices.indexOf(item), 1);
+        const image = new Image();
+        image.src = picture(item.source);
+        try { await image.decode(); } catch { continue; }
+        if (cancelled) return;
+        current.current = item.source;
+        setScene(image.src);
+        try { sessionStorage.setItem(storageKey, item.source); } catch { /* Private browsing */ }
+        return;
+      }
+      if (!cancelled) setLoaded(true);
+    }
+    if (!choices.length) choices.push(...active);
+    void load();
+    return () => { cancelled = true; };
+  }, [selection, gallery, ready]);
 
   useEffect(() => {
     const timeout = setTimeout(() => setLoaded(true), 4200);

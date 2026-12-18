@@ -1,5 +1,5 @@
 import { neon } from '@neondatabase/serverless';
-import { currentConfig } from './config';
+import { currentConfig, type Config } from './config';
 
 export function missingDatabase() {
   return !process.env.DATABASE_URL;
@@ -22,13 +22,41 @@ export const storage = {
     return currentConfig(row?.value ? JSON.parse(row.value) : null);
   },
 
-  async saveProfile(value: unknown) {
+  async readWallpaper(id: string) {
     const sql = database();
-    return sql`
-      INSERT INTO public.settings (id, value)
-      VALUES ('profile', ${JSON.stringify(value)})
-      ON CONFLICT (id) DO UPDATE SET value = EXCLUDED.value
-    `;
+    const [row] = await sql`SELECT value FROM public.settings WHERE id = ${id}`;
+    return row?.value as string | undefined;
+  },
+
+  async saveProfile(value: Config & {linksRevision:number;profileRevision:number}, uploads: Map<string,string>) {
+    const sql = database();
+    const ids = value.gallery.items.map(item => item.source).filter(id => id.startsWith('upload-'));
+    // Commit the profile and its image set together. Reject a stale edit with missing images.
+    const [rows] = await sql.transaction([
+      sql`
+        WITH images AS (
+          SELECT * FROM jsonb_each_text(${JSON.stringify(Object.fromEntries(uploads))}::jsonb)
+        ), saved AS (
+          INSERT INTO public.settings (id, value)
+          SELECT 'profile', ${JSON.stringify(value)}
+          WHERE NOT EXISTS (
+            SELECT FROM unnest(${ids}::text[]) AS wanted(id)
+            WHERE NOT EXISTS (SELECT FROM images WHERE images.key = wanted.id)
+              AND NOT EXISTS (SELECT FROM public.settings s WHERE s.id = wanted.id)
+          )
+          ON CONFLICT (id) DO UPDATE SET value = EXCLUDED.value RETURNING id
+        ), added AS (
+          INSERT INTO public.settings (id, value)
+          SELECT key, value FROM images WHERE EXISTS (SELECT FROM saved)
+          ON CONFLICT DO NOTHING
+        ), removed AS (
+          DELETE FROM public.settings WHERE id ~ '^upload-[a-f0-9]{64}$'
+            AND id <> ALL(${ids}::text[]) AND EXISTS (SELECT FROM saved)
+        )
+        SELECT id FROM saved
+      `
+    ], {isolationLevel:'Serializable'});
+    return rows.length > 0;
   },
 
   async session(token: string) {

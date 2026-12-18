@@ -23,3 +23,29 @@
 
 .avatar:has(img[src$="/vishant-profile.jpeg"]) { padding: 0; border-color: white; }
 .avatar img[src$="/vishant-profile.jpeg"] { display: block; object-position: center; }
+
+.gallery {border:0;margin:24px 0;padding:0;min-width:0;color:#efe6fa}
+.gallery legend {font-size:22px;margin-bottom:16px}
+.gallery select,.scene-name,.gallery-actions button,.photo-picker {
+  font:inherit;font-size:13px;color:inherit;background:#ffffff09;border:1px solid #ded1ff38;border-radius:10px;padding:10px;min-width:0
+}
+.gallery select,.scene-name {width:100%}
+.gallery option {background:#241e33;color:white}
+.gallery-actions,.chance {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.gallery-actions select {width:auto;max-width:100%}
+.gallery-actions button,.photo-picker {display:inline-flex;align-items:center;gap:6px;cursor:pointer;position:relative}
+.gallery-actions button:hover,.photo-picker:hover,.photo-picker:focus-within {background:#ffffff21}
+.photo-picker input {position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+.scene-row {display:grid;grid-template-columns:32% minmax(0,1fr);gap:16px;padding:18px 0;border-bottom:1px solid #ded1ff22}
+.scene-row a {display:block;background:center/cover;border-radius:14px;min-height:90px}
+.scene-row .gallery-actions {margin-top:10px}
+.chance {margin-top:12px;flex-wrap:nowrap}
+.chance input {flex:1;min-width:0;accent-color:var(--accent)}
+.chance output {font-size:13px;font-variant-numeric:tabular-nums;min-width:48px;text-align:right}
+.gallery [role=alert] {color:#ffc8c8}
+@media(max-width:600px){
+  .editor-tabs button {flex-direction:column;font-size:10px}
+  .scene-row {grid-template-columns:1fr;gap:10px}
+  .scene-row a {aspect-ratio:2.6}
+  .scene-name,.gallery select {font-size:16px}
+}
