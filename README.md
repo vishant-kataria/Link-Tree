@@ -2,6 +2,14 @@
 
 My personal link-in-bio page. The public page displays my profile and links, and the password-protected editor at `/link-tree/admin` lets me update them in Neon Postgres.
 
+[Open the live page](https://vishant.me/link-tree)
+
+## Code map
+
+- [Public page](app/page.tsx) and [interactive experience](components/experience.tsx)
+- [Profile defaults](lib/config.ts) and [settings API](app/api/settings/route.ts)
+- [Editor](app/admin/page.tsx) and [authentication route](app/api/auth/route.ts)
+
 ## Local setup
 
 Use Node.js 24 and run `npm ci`. In the project root, create an ignored `.env.local` file with two server-only variables:
