@@ -1,4 +1,4 @@
-![Link Tree](docs/showcase/banner.png)
+![Link Tree](docs/showcase/banner.jpg)
 
 # Vishant's Link Tree
 
