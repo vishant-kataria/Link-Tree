@@ -1,8 +1,23 @@
+![Link Tree](docs/showcase/banner.png)
+
 # Vishant's Link Tree
 
 My personal link-in-bio page. The public page displays my profile and links, and the password-protected editor at `/link-tree/admin` lets me update them in Neon Postgres.
 
 [Open the live page](https://vishant.me/link-tree)
+
+![Public link page with illustrated background](docs/showcase/screen.jpg)
+
+### Publishing a link
+
+```mermaid
+flowchart LR
+  Owner[Profile editor] --> Auth[Authentication]
+  Auth --> Settings[Settings API]
+  Settings --> DB[(Neon PostgreSQL)]
+  DB --> Page[Public link page]
+  Defaults[Bundled defaults] --> Page
+```
 
 ## Code map
 
