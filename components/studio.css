@@ -1,0 +1,32 @@
+
+/* Link editor */
+.world.studio {overflow:clip; background:transparent; color:#faf8f3; --accent:#bce1cd}
+.studio .studio-scene {position:fixed;inset:0;z-index:-2;background:#263933 center/cover no-repeat}
+.studio .studio-scene::after {content:"";position:absolute;inset:0;background:linear-gradient(#09191566,#09191533 50%,#09191588)}
+.studio .topbar {height:72px;padding:0 5%;text-shadow:0 1px 6px #0008}
+.studio .wordmark {font-size:21px}
+.studio .editor,.studio .login-panel {background:rgba(20,34,32,.91);border:1px solid #fffffe35;box-shadow:0 18px 55px #09151040;backdrop-filter:blur(22px)}
+.studio .editor-header h1,.studio .login-panel h1 {font:normal 32px Georgia,serif;letter-spacing:-.7px}
+.studio .editor-toolbar {margin-top:14px}
+.studio .editor-tabs {margin:20px 0;border-color:#ffffff20}
+.studio .editor-tabs button {font-size:13px;color:#ccd8d3}
+.studio .editor-tabs button.active {color:#d8f6e3;border-color:#bce1cd}
+.studio .helper,.studio .login-panel p,.studio .section-title p,.studio .field,.studio .save-state,.studio .field>span,.studio .text-button {color:#ccd8d3;font-size:13px}
+.studio .field textarea,.studio .field sakuga-input::part(input),.studio .gallery select,.studio .scene-name {background:#10211f;color:#faf8f3;border-color:#ffffff30;font-size:14px}
+.studio .edit-link {background:#ffffff08;border-color:#ffffff20}
+.studio .edit-link-top strong {font-size:15px;overflow-wrap:anywhere;min-width:0}
+.studio .save-bar {background:#162c28;border-color:#ffffff30;bottom:10px}
+.studio .primary-action {display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:12px 16px;background:#edfaec;color:#112f23;border:0;border-radius:10px;font:inherit;font-weight:600;font-size:14px;cursor:pointer}
+.studio .primary-action:disabled {opacity:.62;cursor:default}
+.studio .login-panel .primary-action {width:100%;font-size:15px}
+.studio .phone-preview {background:center/cover;border:1px solid #ffffff60;padding:55px 15px;max-height:80svh;overflow:auto}
+.studio .preview-label {color:white;font-size:11px;text-shadow:0 1px 4px #000}
+.studio .gallery {color:#faf8f3}
+.studio .gallery-actions button:hover,.studio .primary-action:hover {filter:brightness(.92)}
+@media(max-width:600px){
+ .studio .primary-action {padding:11px 9px;font-size:12px}
+ .studio .save-bar {gap:5px;padding:8px}
+ .studio .save-bar .text-button {font-size:11px;gap:3px}
+ .studio .editor-tabs button {font-size:12px}
+ .studio .field sakuga-input::part(input),.studio .field textarea {font-size:16px}
+}

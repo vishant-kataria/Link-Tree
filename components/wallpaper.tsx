@@ -36,6 +36,7 @@ export default function Wallpaper({ ready, gallery, children }: {
         if (cancelled) return;
         current.current = item.source;
         setScene(image.src);
+        try { localStorage.setItem(storageKey, item.source); } catch { /* Storage blocked */ }
         try { sessionStorage.setItem(storageKey, item.source); } catch { /* Private browsing */ }
         return;
       }
@@ -72,4 +73,25 @@ export default function Wallpaper({ ready, gallery, children }: {
       </div>
     </main>
   );
+}
+
+// The public page owns rotation. Admin follows it without making another draw.
+export function useAdminScene(gallery: Gallery, enabled: boolean) {
+  const [last, setLast] = useState('');
+  useEffect(() => {
+    if (!enabled) return;
+    function sync() {
+      try { setLast(localStorage.getItem(storageKey) || ''); } catch { /* Storage blocked */ }
+    }
+    sync();
+    window.addEventListener('storage', sync);
+    window.addEventListener('pageshow', sync);
+    return () => {
+      window.removeEventListener('storage', sync);
+      window.removeEventListener('pageshow', sync);
+    };
+  }, [enabled]);
+  if (!enabled) return '';
+  const active = gallery.items.filter(item => item.chance > 0);
+  return picture(gallery.fixed || active.find(item => item.source === last)?.source || active[0].source);
 }
