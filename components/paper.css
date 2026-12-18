@@ -1,0 +1,80 @@
+.landscape {
+  background: linear-gradient(140deg,#ffe3c4,#e7c9a6);
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 52px 0;
+  isolation: isolate;
+  color: #192f24;
+}
+.wallpaper, .letter-screen {position: fixed; inset: 0;}
+.wallpaper {z-index: -1; background: center / cover; animation: appear .42s ease-out;}
+.letter-screen {
+  display: grid;
+  place-items: center;
+  z-index: 3;
+  background: radial-gradient(circle, #fff9e9, #ffdfc2);
+}
+.letter {width: 100px; height: 100px; background: center / contain no-repeat; animation: floatLetter 1.8s ease-in-out infinite alternate;}
+.revealed .letter-screen {animation: dismiss .55s ease-in forwards; pointer-events: none;}
+.revealed .letter {animation: flyAway .55s ease-in forwards;}
+.paper-stack {position: relative; width: min(460px, 88vw); opacity: 0;}
+.revealed .paper-stack {animation: paperIn .6s .24s both;}
+.paper {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-synthesis: style;
+  color: #192f24;
+  background: url('/link-tree/paper.png'), linear-gradient(125deg,#fff7e8,#f9ead1);
+  border: 1px solid #fff5df;
+  padding: clamp(21px, 2.5vw, 36px);
+  border-radius: 22px;
+  box-shadow: 0 15px 60px #20160f47, 0 3px 10px #20160f26;
+  overflow-wrap: anywhere;
+}
+.paper-head {display: flex; align-items: center; gap: 16px; padding-bottom: 26px;}
+.paper-head img {border-radius: 50%; width: 25%; aspect-ratio: 1; height: auto; object-fit: cover;}
+.paper-copy {flex: 1; min-width: 0;}
+.paper-title {display: flex; justify-content: space-between; align-items: center;}
+.paper-title h1 {font: 500 42px/1.12 Georgia,serif; letter-spacing: -.045em;}
+.paper-title button, .paper-tools button {display: grid; place-items: center; width: 42px; height: 42px; flex: none;}
+.paper-title button {margin-right: -9px;}
+.paper-title button:hover svg {transform: rotate(-12deg);}
+.paper-copy p {white-space: pre-line; margin: 6px 0 0; font: italic 16px/1.4 Georgia,serif;}
+.paper-copy small {display: block; margin-top: 5px; font: 13px/1.4 system-ui;}
+.paper-link {
+  display: grid;
+  grid-template-columns: 26px 1fr 20px;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 6px;
+  min-height: 58px;
+  border-top: 1px solid #1c382c70;
+  font-size: 23px;
+  line-height: 1.25;
+  transition: background .2s;
+}
+.paper-link:last-child {border-bottom: 1px solid #1c382c70;}
+.paper-link:hover {background: #25402a0d;}
+.paper-link:focus-visible,.paper-title button:focus-visible {outline: 2px solid #365544; outline-offset: 1px;}
+.paper-tools {position: absolute; top: calc(100% + 10px); left: 50%; transform: translateX(-50%); display: flex; border-radius: 40px; color: white; background: #100e0bd1;}
+.phone-preview .paper {padding: 18px;}
+.phone-preview .paper-title h1 {font-size: 29px;}
+.phone-preview .paper-link {font-size: 18px;}
+@keyframes appear {from {opacity: 0;}}
+@keyframes floatLetter {from {transform: translate(-16px,6px) rotate(-5deg);} to {transform: translate(16px,-8px) rotate(5deg);}}
+@keyframes flyAway {to {transform: translate(55vw,-35vh) rotate(-22deg);}}
+@keyframes dismiss {to {opacity: 0; visibility: hidden;}}
+@keyframes paperIn {from {opacity: 0; transform: translateY(22px) scale(.97);} to {opacity: 1; transform: none;}}
+@media(max-width: 600px) {
+  .landscape {padding: 76px 0;}
+  .paper {padding: 22px 19px; border-radius: 18px;}
+  .paper-head {gap: 12px; padding-bottom: 20px;}
+  .paper-title h1 {font-size: 33px;}
+  .paper-copy p {font-size: 15px;}
+  .paper-link {font-size: 20px; gap: 11px; padding: 12px 3px; min-height: 53px;}
+}
+@media(prefers-reduced-motion: reduce) {
+  .landscape * {animation: none !important;}
+  .revealed .letter-screen {display: none;}
+  .revealed .paper-stack {opacity: 1;}
+}
