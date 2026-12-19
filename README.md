@@ -57,3 +57,7 @@ Import this repository, select the project root, and set both environment variab
 ## Attribution
 
 [Sakuga VFX](https://github.com/finktheartist/sakuga-vfx) by finktheartist is distributed under the MIT license included in `public/sakuga-vfx/`. The site also includes the license accompanying the Vite plugin in `scripts/vite/`.
+
+---
+
+[☕ Buy me a coffee](https://payments.vishant.me/) — Powered by my own self-hosted UPI payment verification system.

@@ -1,6 +1,6 @@
 'use client';
 import {useEffect,useState,useRef} from 'react';
-import {ArrowUpRight,ArrowUp,ArrowDown,Share2,Volume2,VolumeX,Shuffle,Sparkles,Camera as Instagram,Code2 as Github,Music,Mail,Globe,Play as Youtube,Heart,Plus,Trash2,LogOut,ArrowLeft,Eye,Link as LinkIcon,User,Save,MessageCircle,BriefcaseBusiness} from 'lucide-react';
+import {Coffee,ArrowUpRight,ArrowUp,ArrowDown,Share2,Volume2,VolumeX,Shuffle,Sparkles,Camera as Instagram,Code2 as Github,Music,Mail,Globe,Play as Youtube,Heart,Plus,Trash2,LogOut,ArrowLeft,Eye,Link as LinkIcon,User,Save,MessageCircle,BriefcaseBusiness} from 'lucide-react';
 import {defaults,Config} from '@/lib/config';
 import {PaperNotice} from './paper-notice';
 import Link from 'next/link';
@@ -13,7 +13,7 @@ import Wallpaper, {useAdminScene} from './wallpaper';
 import './paper.css';
 import './studio.css';
 import AdminArrival from './admin-arrival';
-const icons:Record<string,typeof Globe>={sparkles:Sparkles,instagram:Instagram,github:Github,music:Music,mail:Mail,globe:Globe,youtube:Youtube,heart:Heart,linkedin:BriefcaseBusiness,chat:MessageCircle};
+const icons:Record<string,typeof Globe>={sparkles:Sparkles,instagram:Instagram,github:Github,music:Music,mail:Mail,globe:Globe,youtube:Youtube,heart:Heart,linkedin:BriefcaseBusiness,chat:MessageCircle,coffee:Coffee};
 function Field({label,value,onChange,type='text'}:{label:string;value:string;onChange:(s:string)=>void;type?:string}){return <label className="field"><span>{label}</span><input type={type} value={value} onChange={event=>onChange(event.target.value)}/></label>}
 const androidPackages = new Map([
   ['linkedin.com', 'com.linkedin.android'],
@@ -35,11 +35,12 @@ function profileHref(value: string) {
 }
 
 function Profile({config,preview=false,shuffle}:{config:Config;preview?:boolean;shuffle?:()=>void}){
+ const coffee=config.links.find(link=>link.id==='coffee' && link.visible);
  const desktopTarget = !preview && typeof window !== 'undefined' && window.matchMedia('(hover: hover) and (pointer: fine)').matches && !/Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ? '_blank' : undefined;
  const avatar = !config.avatar || config.avatar === '/vishant-profile.jpeg'
    ? basePath + '/cat.webp' : config.avatar;
  return (
-   <article className="paper">
+   <><article className="paper">
      <header className="paper-head">
        <Image unoptimized src={avatar} width={96} height={96} alt="" key={avatar}
          onError={event => { event.currentTarget.src = basePath + '/cat.webp'; }} />
@@ -55,7 +56,7 @@ function Profile({config,preview=false,shuffle}:{config:Config;preview?:boolean;
          {config.status?.trim() && <small>{config.status}</small>}
        </div>
      </header>
-     {config.links.filter(link => link.visible).map(link => {
+     {config.links.filter(link => link.visible && link!==coffee).map(link => {
        const Icon = icons[link.icon] || Globe;
        return (
          <a className="paper-link" key={link.id} href={preview ? undefined : profileHref(link.url)}
@@ -67,6 +68,11 @@ function Profile({config,preview=false,shuffle}:{config:Config;preview?:boolean;
        );
      })}
    </article>
+   {coffee && <a className="paper coffee-slip" href={preview ? undefined : profileHref(coffee.url)} target={desktopTarget} rel="noopener noreferrer">
+     <Coffee aria-hidden="true" size={18} strokeWidth={1.6}/>
+     <span>{coffee.title}<small>Powered by Vishant Payment</small></span>
+     <ArrowUpRight aria-hidden="true" size={14}/>
+   </a>}</>
  );
 }
 export default function Experience({admin=false}:{admin?:boolean}){

@@ -78,3 +78,35 @@
   .revealed .letter-screen {display: none;}
   .revealed .paper-stack {opacity: 1;}
 }
+
+.landscape:has(.coffee-slip) {padding:0}
+.paper-stack:has(.coffee-slip) {
+  min-height:100svh;
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:minmax(22px,1fr) auto minmax(132px,1fr);
+}
+@media (max-height: 740px) {
+  .paper-stack:has(.coffee-slip) {grid-template-rows:16px auto minmax(134px,1fr)}
+}
+.paper-stack > article.paper {grid-area:2 / 1}
+.paper-stack:has(.coffee-slip) .paper-tools {
+  position:static; transform:none; grid-area:3 / 1;
+  place-self:start center; margin-top:10px;
+}
+.paper.coffee-slip {
+  display:flex; align-items:center; gap:10px; width:fit-content; max-width:100%;
+  padding:8px 17px; border-radius:30px; margin:14px auto;
+  background:#15281ede; color:#fff8e6; border:1px solid #fff8e636;
+  font-size:16px; line-height:1.2; text-decoration:none; box-shadow:0 2px 10px #0002;
+}
+.paper-stack .coffee-slip {
+  grid-area:3 / 1; place-self:end center;
+  margin:64px auto max(16px,env(safe-area-inset-bottom));
+}
+.coffee-slip small {display:block; margin-top:2px; font:italic 12px Georgia,serif; color:#eee6ce}
+.coffee-slip:focus-visible {outline:2px solid #fff5df;outline-offset:3px}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .paper.coffee-slip {transition:background-color .2s}
+  .paper.coffee-slip:hover {background-color:#192f24}
+}
